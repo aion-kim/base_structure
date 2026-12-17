@@ -4,8 +4,7 @@ dist/
 output/
 runtime/
 
-# Large model weights & TensorRT engine caches
-models/*.onnx
+# TensorRT engine caches (GPU-specific)
 models/*.engine
 models/*.pt
 *.engine
