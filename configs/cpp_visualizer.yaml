@@ -1,0 +1,4 @@
+draw_bbox: true
+draw_polygon: true
+polygon_alpha: 0.28
+box_thickness: 2

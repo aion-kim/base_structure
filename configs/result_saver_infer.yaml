@@ -1,0 +1,2 @@
+output_dir: "output/infer_images"
+csv_path: "output/infer_results.csv"

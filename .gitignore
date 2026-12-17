@@ -1,0 +1,23 @@
+# Build & distribution outputs
+build/
+dist/
+output/
+runtime/
+
+# Large model weights & TensorRT engine caches
+models/*.onnx
+models/*.engine
+models/*.pt
+*.engine
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.pdb
+*.ilk

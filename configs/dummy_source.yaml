@@ -1,0 +1,5 @@
+# Configuration for dummy_source module
+interval_ms: 15
+max_packets: 10
+payload_size: 64
+packet_type: "telemetry"

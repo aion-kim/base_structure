@@ -1,0 +1,52 @@
+product: ProtoA
+version: "0.1.0"
+active_profile: sil
+
+watchdog:
+  poll_interval_ms: 50
+  stop_timeout_ms: 500
+
+modules:
+  - id: replay
+    role: source
+    config: configs/image_replay.yaml
+    dll_by_profile:
+      sil: image_replay.dll
+      hil: image_replay.dll
+
+  - id: inferencer
+    role: processor
+    config: configs/python_proxy_inferencer.yaml
+    dll_by_profile:
+      sil: python_proxy.dll
+      hil: python_proxy.dll
+
+  - id: visualizer
+    role: processor
+    config: configs/cpp_visualizer.yaml
+    dll_by_profile:
+      sil: cpp_visualizer.dll
+      hil: cpp_visualizer.dll
+
+  - id: saver
+    role: sink
+    config: configs/result_saver_infer.yaml
+    dll_by_profile:
+      sil: result_saver.dll
+      hil: result_saver.dll
+
+pipeline_graph:
+  - from: replay
+    to: inferencer
+    queue_capacity: 8
+    overflow_policy: block
+
+  - from: inferencer
+    to: visualizer
+    queue_capacity: 8
+    overflow_policy: block
+
+  - from: visualizer
+    to: saver
+    queue_capacity: 8
+    overflow_policy: block

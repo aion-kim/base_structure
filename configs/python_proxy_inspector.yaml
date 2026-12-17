@@ -1,0 +1,11 @@
+python_exe: "python"
+worker_script: "py_sdk/worker_host.py"
+module_path: "py_modules/py_inspector/inspector.py"
+module_config: "configs/python_proxy_inspector.yaml"
+startup_timeout_ms: 5000
+
+# Parameters passed to py_inspector/inspector.py
+threshold: 80
+draw_box: true
+box_thickness: 3
+box_color: "blue"

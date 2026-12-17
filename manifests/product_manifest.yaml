@@ -1,0 +1,28 @@
+product: ProtoA
+version: "0.1.0"
+active_profile: sil
+
+watchdog:
+  poll_interval_ms: 50
+  stop_timeout_ms: 500
+
+modules:
+  - id: source
+    role: source
+    config: configs/dummy_source.yaml
+    dll_by_profile:
+      sil: dummy_source.dll
+      hil: dummy_source.dll
+
+  - id: sink
+    role: sink
+    config: configs/dummy_sink.yaml
+    dll_by_profile:
+      sil: dummy_sink.dll
+      hil: dummy_sink.dll
+
+pipeline_graph:
+  - from: source
+    to: sink
+    queue_capacity: 16
+    overflow_policy: drop_oldest

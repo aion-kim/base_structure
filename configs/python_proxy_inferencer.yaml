@@ -1,0 +1,14 @@
+python_exe: "C:/Users/Aetech/.conda/envs/env_labeling/python.exe"
+worker_script: "py_sdk/worker_host.py"
+module_path: "py_modules/py_inferencer/inferencer.py"
+module_config: "configs/python_proxy_inferencer.yaml"
+startup_timeout_ms: 30000
+
+# Parameters passed to py_inferencer/inferencer.py
+model_path: "models/yolov11l_260523_latest_site_model.onnx"
+conf_thres: 0.25
+iou_thres: 0.45
+providers: ["CUDAExecutionProvider", "CPUExecutionProvider"]
+gpu_device_id: 0
+enable_warmup: true
+fallback_on_invalid_model: false

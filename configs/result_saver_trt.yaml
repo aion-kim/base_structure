@@ -1,0 +1,2 @@
+output_dir: "output/trt_images"
+csv_path: "output/trt_results.csv"

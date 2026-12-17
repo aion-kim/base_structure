@@ -1,0 +1,2 @@
+output_dir: "output/hybrid_images"
+csv_path: "output/hybrid_results.csv"

@@ -1,0 +1,4 @@
+# Configuration for dummy_sink module
+simulate_estop: false
+estop_after_packets: 0
+verify_payload: true

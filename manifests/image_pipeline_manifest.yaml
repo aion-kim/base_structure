@@ -1,0 +1,40 @@
+product: ProtoA
+version: "0.1.0"
+active_profile: sil
+
+watchdog:
+  poll_interval_ms: 50
+  stop_timeout_ms: 500
+
+modules:
+  - id: replay
+    role: source
+    config: configs/image_replay.yaml
+    dll_by_profile:
+      sil: image_replay.dll
+      hil: image_replay.dll
+
+  - id: inspector
+    role: processor
+    config: configs/simple_inspector.yaml
+    dll_by_profile:
+      sil: simple_inspector.dll
+      hil: simple_inspector.dll
+
+  - id: saver
+    role: sink
+    config: configs/result_saver.yaml
+    dll_by_profile:
+      sil: result_saver.dll
+      hil: result_saver.dll
+
+pipeline_graph:
+  - from: replay
+    to: inspector
+    queue_capacity: 8
+    overflow_policy: block
+
+  - from: inspector
+    to: saver
+    queue_capacity: 8
+    overflow_policy: block

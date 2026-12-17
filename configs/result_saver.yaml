@@ -1,0 +1,2 @@
+output_dir: "output/images"
+csv_path: "output/results.csv"

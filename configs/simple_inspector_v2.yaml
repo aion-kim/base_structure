@@ -1,0 +1,6 @@
+threshold: 80
+draw_box: true
+box_thickness: 3
+box_color: "red"
+draw_crosshair: true
+crosshair_size: 12

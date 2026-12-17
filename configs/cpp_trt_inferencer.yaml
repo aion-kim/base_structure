@@ -1,0 +1,17 @@
+onnx_path: "models/yolov11l_260523_latest_site_model.onnx"
+engine_path: "runtime/trt_cache/yolov11l_fp16.engine"
+fp16: true
+gpu_device_id: 0
+conf_thres: 0.25
+iou_thres: 0.45
+enable_warmup: true
+class_names:
+  0: "PET"
+  1: "PE"
+  2: "PP"
+  3: "PS"
+  4: "Others"
+  5: "Glass"
+  6: "Can"
+  7: "Paper"
+  8: "Plastic Film"
